@@ -5,12 +5,12 @@
 | 引擎单测 | 25 / 25 通过 | `node tests/procure.test.cjs` → tests/unit_result.json |
 | 构建产物检查 | 15 / 15 通过 | `node tests/build.test.cjs` → tests/build_result.json（标签闭合、锚点、重复 id、外链 https、无外部脚本、无 emoji 等） |
 | 交互测试（本地） | 51 / 51 通过 | `node tests/ui.cjs http://127.0.0.1:8712/` → tests/ui_result.json |
-| 交互测试（线上） | 待推送后补 | `node tests/ui.cjs https://wulinjun007.github.io/chat-12-eldercare-procurement-db/` |
+| 交互测试（线上） | 51 / 51 通过 | `node tests/ui.cjs https://wulinjun007.github.io/chat-12-eldercare-procurement-db/` → tests/ui_result_live.json |
 | 外部链接核对 | 非 GitHub 14 条中 13 条直接 200/202，CDC 一条对 curl 返回 403（浏览器可开，正文已读到）；GitHub 38 条全部存在 | 2026-12-17～18 逐个请求；见 data/global.json 与 data/related-repos.json 的 note |
 | 试跑 t1（sqlite-utils 4.4 + datasette 0.65.7） | 实测通过（中文全文检索有缺口） | trials/t1_result.json |
 | 试跑 t2（open-contracting/standard release-schema + jsonschema） | 实测通过 | trials/t2_result.json |
 | 试跑 t3（itemsjs 2.4.4） | 实测通过（中文查询需自带分词） | trials/t3_result.json |
-| 部署 | 改版提交已推送到 main 与 gh-pages（两个分支内容一致，Pages 只从 gh-pages 提供，含 .nojekyll）；以仓库最新提交为准 | git push（见下方记录） |
+| 部署 | 改版提交 a003752 已推送到 main 与 gh-pages（两个分支内容一致，Pages 只从 gh-pages 提供，含 .nojekyll）；本行更新会产生新提交，以仓库最新提交为准 | git push，Pages 构建状态 built（commit a003752） |
 
 ### 改版改了什么（相对上一版）
 
@@ -27,5 +27,16 @@
 ### curl HEAD
 
 ```
-# 推送后以线上实际结果为准
+# curl -sI，2026-12-18 上线后
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/index.html
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/styles.css
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/app.js
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/data/records.js
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/lib/procure.js
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/lib/render.js
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/media/hero-ai.jpg
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/report.md
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/verify.md
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/data/global.json
 ```

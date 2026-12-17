@@ -10,5 +10,5 @@
 - [x] 重写：零依赖构建 build.cjs；样式与交互全部重写；四张手绘 HTML/CSS 图；首屏 bento；工具链与全球参考两节
 - [x] 走查：1440 / 834 / 390 三个宽度逐节截图，修掉 A1–A7（见 iterations/ROUND_LOG.md）
 - [x] 测试：引擎单测 25/25、构建检查 15/15、交互测试 51/51（本地）
-- [ ] 提交并推送 main 与 gh-pages
-- [ ] 线上交互测试与 curl HEAD，回填 verify.md
+- [x] 提交并推送 main 与 gh-pages（a003752）
+- [x] 线上交互测试 51/51、curl HEAD 200，回填 verify.md
