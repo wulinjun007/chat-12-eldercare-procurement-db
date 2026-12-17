@@ -1,4 +1,4 @@
-更新于 2026-12-17 16:33 上海时间。本节只放验证结果，命令都可复制重跑。
+更新于 2026-12-17 16:38 上海时间。本节只放验证结果，命令都可复制重跑。
 
 | 项 | 结果 | 命令 / 证据 |
 |---|---|---|
@@ -8,7 +8,7 @@
 | 试跑 t1（sqlite-utils 4.4 + datasette 0.65.7） | 实测通过（中文全文检索有缺口） | trials/t1_result.json |
 | 试跑 t2（open-contracting/standard release-schema + jsonschema） | 实测通过 | trials/t2_result.json |
 | 试跑 t3（itemsjs 2.4.4） | 实测通过（中文查询需自带分词） | trials/t3_result.json |
-| 部署 | main 286ac0c · gh-pages 286ac0c（Pages 只从 gh-pages 提供，含 .nojekyll） | GitHub 连接器 pushFiles（整批一次提交，未逐文件上传） |
+| 部署 | main 0a2c4c7 · gh-pages e16a89c（Pages 只从 gh-pages 提供，含 .nojekyll）。这是本次更新前的最终提交；更新本行会产生新提交，以仓库最新提交为准 | GitHub 连接器 pushFiles（整批一次提交，未逐文件上传） |
 
 ### curl HEAD
 
