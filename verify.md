@@ -1,19 +1,35 @@
-更新于 2026-12-17 15:26 上海时间。本节只放验证结果，命令都可复制重跑。
+更新于 2026-12-17 16:33 上海时间。本节只放验证结果，命令都可复制重跑。
 
 | 项 | 结果 | 命令 / 证据 |
 |---|---|---|
 | 引擎单测 | 25 / 25 通过 | node tests/*.test.cjs → tests/unit_result.json |
 | 交互测试（本地） | 31 / 31 通过 | node tests/ui.cjs http://localhost:PORT/ → tests/ui_result.json |
-| 交互测试（线上） | 部署后补 | node tests/ui.cjs https://wulinjun007.github.io/chat-12-eldercare-procurement-db/ |
+| 交互测试（线上） | 31 / 31 通过 | node tests/ui.cjs https://wulinjun007.github.io/chat-12-eldercare-procurement-db/ |
 | 试跑 t1（sqlite-utils 4.4 + datasette 0.65.7） | 实测通过（中文全文检索有缺口） | trials/t1_result.json |
 | 试跑 t2（open-contracting/standard release-schema + jsonschema） | 实测通过 | trials/t2_result.json |
 | 试跑 t3（itemsjs 2.4.4） | 实测通过（中文查询需自带分词） | trials/t3_result.json |
-| 部署 | 部署后补 | GitHub 连接器 pushFiles（整批一次提交，未逐文件上传） |
+| 部署 | main 286ac0c · gh-pages 286ac0c（Pages 只从 gh-pages 提供，含 .nojekyll） | GitHub 连接器 pushFiles（整批一次提交，未逐文件上传） |
 
 ### curl HEAD
 
 ```
-（部署后补）
+# curl -sI，2026-12-17 16:32 上海时间
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/.nojekyll
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/index.html
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/app.js
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/styles.css
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/report.md
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/README.md
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/LICENSE
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/iterations/ROUND_LOG.md
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/media/branches.svg
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/media/hero-ai.svg
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/media/sketch-ai.svg
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/media/repos/01.svg
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/samples/verified-repos.json
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/lib/procure.js
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/data/records.js
 ```
 
 ### 说明

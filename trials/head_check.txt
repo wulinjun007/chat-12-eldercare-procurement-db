@@ -1,0 +1,17 @@
+# curl -sI，2026-12-17 16:32 上海时间
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/.nojekyll
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/index.html
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/app.js
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/styles.css
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/report.md
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/README.md
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/LICENSE
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/iterations/ROUND_LOG.md
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/media/branches.svg
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/media/hero-ai.svg
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/media/sketch-ai.svg
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/media/repos/01.svg
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/samples/verified-repos.json
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/lib/procure.js
+200 https://wulinjun007.github.io/chat-12-eldercare-procurement-db/data/records.js
