@@ -1,0 +1,65 @@
+{
+ "queried": "2026-12-17",
+ "via": "gh api search/repositories 与 gh api repos/{full}；星数、许可证、最近推送均为查询当时 GitHub 返回值",
+ "note": "这些仓库只读了元数据和说明，没有在本机试跑；‘take’ 一栏是整理者的判断（推断）。",
+ "finding": "用 eldercare、aged care、long-term care、aging in place、适老化 等关键词检索，没有找到与养老采购直接相关、500 星以上的专门仓库。下表都是通用工具，需要自己拼。",
+ "groups": [
+  {
+   "key": "contract",
+   "zh": "开放合同与采购数据",
+   "desc": "OCDS 生态，以及乌克兰、欧盟把采购公告做成结构化数据的做法。",
+   "repos": [
+    {"full": "open-contracting/ocdskit", "stars": 19, "lic": "BSD-3-Clause", "pushed": "2026-12-07", "desc": "OCDS 数据的命令行工具集（合并、校验、转换）", "take": "库变大后，用它在命令行批量整理 OCDS 数据"},
+    {"full": "open-contracting/ocds-merge", "stars": 9, "lic": "BSD-3-Clause", "pushed": "2026-12-07", "desc": "合并多个 release 的参考实现", "take": "“一次变更一条 release”落地的代码，可直接照着写"},
+    {"full": "open-contracting/cardinal-rs", "stars": 14, "lic": "MIT", "pushed": "2026-12-07", "desc": "用 OCDS 数据计算风险信号与采购指标", "take": "样本够多以后，用它算单项报价是否异常"},
+    {"full": "open-contracting/data-registry", "stars": 6, "lic": "BSD-3-Clause", "pushed": "2026-12-13", "desc": "检索各国已发布的合同数据集", "take": "查哪些国家、哪些领域已经开放了采购数据"},
+    {"full": "OpenDataServices/flatten-tool", "stars": 113, "lic": "MIT", "pushed": "2026-04-21", "desc": "结构化 JSON 与表格（CSV / Excel）互转", "take": "经办人用表格录入，程序端用 JSON，两边不用重录"},
+    {"full": "openprocurement/openprocurement.api", "stars": 117, "lic": "Apache-2.0", "pushed": "2026-12-17", "desc": "乌克兰 Prozorro 开放采购平台的接口层", "take": "公开采购从公告到成交全程开放接口的现成样板"},
+    {"full": "OP-TED/eForms-SDK", "stars": 96, "lic": "CC-BY-4.0", "pushed": "2026-12-17", "desc": "欧盟招标公告标准 eForms 的开发套件", "take": "公告字段怎么标准化的参考（字段表和校验规则）"},
+    {"full": "guangshu100/BidMaster-Pro", "stars": 518, "lic": "AGPL-3.0", "pushed": "2026-09-03", "desc": "国内全流程招投标助手：标书生成、公告解读、商机发现", "take": "站在投标方视角看同一批公告能做什么（仅评估，未试跑）"}
+   ]
+  },
+  {
+   "key": "static",
+   "zh": "静态发布与浏览器内检索",
+   "desc": "不租服务器，把数据库和检索都放在 GitHub Pages 上。",
+   "repos": [
+    {"full": "sql-js/sql.js", "stars": 13702, "lic": "MIT（LICENSE 原文）", "pushed": "2026-11-30", "desc": "在浏览器里运行 SQLite", "take": "案例超过几百条后，把 records.js 换成 SQLite 文件"},
+    {"full": "phiresky/sql.js-httpvfs", "stars": 3714, "lic": "Apache-2.0", "pushed": "2024-08-06", "desc": "在 GitHub Pages 这类静态空间上直接查询只读 SQLite", "take": "和本站部署方式一致，迁移成本最低"},
+    {"full": "duckdb/duckdb-wasm", "stars": 2184, "lic": "MIT", "pushed": "2026-12-14", "desc": "WebAssembly 版 DuckDB", "take": "需要多表关联和聚合时再考虑"},
+    {"full": "Pagefind/pagefind", "stars": 5628, "lic": "MIT", "pushed": "2026-12-16", "desc": "静态站点全文检索，构建期建索引", "take": "给报告和说明文档加站内搜索"},
+    {"full": "lucaong/minisearch", "stars": 6237, "lic": "MIT", "pushed": "2025-09-16", "desc": "轻量全文检索，支持浏览器和 Node", "take": "可配中文分词，替代现在的子串匹配"}
+   ]
+  },
+  {
+   "key": "cjk",
+   "zh": "中文与行政区划",
+   "desc": "试跑 t1、t3 暴露的中文分词问题，以及“省 → 市”二级分面要用的数据。",
+   "repos": [
+    {"full": "fxsjy/jieba", "stars": 35272, "lic": "MIT", "pushed": "2024-08-21", "desc": "中文分词", "take": "给检索库配分词，解决“助浴”只命中 3 条的问题"},
+    {"full": "modood/Administrative-divisions-of-China", "stars": 21036, "lic": "WTFPL", "pushed": "2025-12-27", "desc": "省、市、区县五级行政区划数据", "take": "地区分面从省级扩到市级的现成数据"}
+   ]
+  },
+  {
+   "key": "publish",
+   "zh": "发布与图表",
+   "desc": "Datasette 的两个常用插件，以及一个图表库。",
+   "repos": [
+    {"full": "simonw/datasette-graphql", "stars": 113, "lic": "Apache-2.0", "pushed": "2026-12-11", "desc": "给 Datasette 自动生成 GraphQL 接口", "take": "案例库要被别的系统调用时用"},
+    {"full": "simonw/datasette-cluster-map", "stars": 103, "lic": "Apache-2.0", "pushed": "2026-11-23", "desc": "Datasette 地图插件，按经纬度列出图", "take": "数据带上经纬度后，地区分布可以换成真地图"},
+    {"full": "apache/echarts", "stars": 67973, "lic": "Apache-2.0", "pushed": "2026-12-15", "desc": "图表库", "take": "本站的图是手写 HTML/CSS，交互变复杂后再换它"}
+   ]
+  },
+  {
+   "key": "a11y",
+   "zh": "无障碍与适老检测",
+   "desc": "把“大字、高对比、能读屏”变成可以自动跑的检查。",
+   "repos": [
+    {"full": "GoogleChrome/lighthouse", "stars": 31387, "lic": "Apache-2.0", "pushed": "2026-12-17", "desc": "网页自动审计（含无障碍项）", "take": "每次改版后跑一遍无障碍评分"},
+    {"full": "dequelabs/axe-core", "stars": 8036, "lic": "MPL-2.0", "pushed": "2026-12-17", "desc": "无障碍检测引擎", "take": "可嵌进交互测试，逐页扫对比度和标签"},
+    {"full": "pa11y/pa11y", "stars": 4615, "lic": "LGPL-3.0", "pushed": "2026-12-10", "desc": "命令行无障碍检测工具", "take": "一条命令出报告，适合非技术人员用"},
+    {"full": "w3c/aria-practices", "stars": 1376, "lic": "未声明", "pushed": "2026-12-16", "desc": "WAI-ARIA Authoring Practices Guide（APG）", "take": "分段控件、开关、复选框的键盘与读屏写法照它来"}
+   ]
+  }
+ ]
+}

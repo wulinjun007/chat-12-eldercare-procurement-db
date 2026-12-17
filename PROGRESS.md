@@ -1,10 +1,14 @@
 # 进度（对话 12）
-- [x] 十项内容、检索台、单测 25/25、本地 UI 31/31、5 轮去 AI 味、图片（已生成，不重做）
-- [x] 建仓 + 首次整批推送 main 286ac0c，gh-pages 由 main 建分支（16:31 上海时间）
-- [x] curl HEAD 16/16 200；线上 UI 31/31（16:32）
-- [x] verify.md、deploy.json 更新并重建（16:33）
-- [ ] 第二次整批推送（含线上验证）到 main 与 gh-pages —— 16:33 一次尝试被中断，需先核对分支是否已更新
-- [ ] 推送后再 curl HEAD
-- [x] 第二次推送 main 0a2c4c762358dcbf972ad70132d5c030fbce379c（16:36）
-- [x] 第二次推送 gh-pages e16a89ce5aa9886d0f39c093ce45398e50e60d14（16:36）
-- [x] 推送后 curl HEAD 复查完成（16:37），见回报
+
+## 第一版（2026-12-17）
+- [x] 十项内容、检索台、单测 25/25、本地 UI 31/31、5 轮去 AI 味、图片
+- [x] 建仓、推送 main 与 gh-pages，Pages 生效，curl HEAD 16/16 200
+
+## 改版：苹果产品页（2026-12-18）
+- [x] 调研：Apple HIG 字号表 / 44px 点击区 / 动效建议；GitHub 设计系统总目录 alexpate/awesome-design-systems 里相关几套的通行做法
+- [x] 补内容：22 个延伸仓库（5 组）、14 条全球参考（链接逐个核对）、3 个试跑结果整理为 data/*.json
+- [x] 重写：零依赖构建 build.cjs；样式与交互全部重写；四张手绘 HTML/CSS 图；首屏 bento；工具链与全球参考两节
+- [x] 走查：1440 / 834 / 390 三个宽度逐节截图，修掉 A1–A7（见 iterations/ROUND_LOG.md）
+- [x] 测试：引擎单测 25/25、构建检查 15/15、交互测试 51/51（本地）
+- [ ] 提交并推送 main 与 gh-pages
+- [ ] 线上交互测试与 curl HEAD，回填 verify.md

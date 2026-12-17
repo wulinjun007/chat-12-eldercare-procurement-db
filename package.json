@@ -1,0 +1,13 @@
+{
+  "name": "eldercare-procurement-db",
+  "version": "2.0.0",
+  "private": true,
+  "description": "养老与生活协助采购案例检索台（对话 12）：静态站点，零依赖构建",
+  "license": "MIT",
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "node tests/procure.test.cjs && node tests/build.test.cjs",
+    "test:ui": "node tests/ui.cjs http://127.0.0.1:8712/",
+    "serve": "python3 -m http.server 8712 --bind 127.0.0.1"
+  }
+}

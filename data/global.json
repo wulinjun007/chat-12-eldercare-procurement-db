@@ -1,0 +1,55 @@
+{
+ "checked": "2026-12-17",
+ "note": "链接逐个打开核对过（HTTP 200 且读到标题或正文）。日本厚生劳动省、澳大利亚、德国的官方页面当天从本机打不开，没有收录。",
+ "groups": [
+  {
+   "key": "open",
+   "zh": "开放合同数据",
+   "desc": "把采购公告、成交、合同做成统一字段，别人已经做了十几年。",
+   "items": [
+    {"org": "Open Contracting Partnership", "region": "国际", "title": "Open Contracting Data Standard（OCDS）", "url": "https://standard.open-contracting.org/", "lang": "en", "year": "持续更新", "what": "采购数据的字段标准：一个采购流程一个 ocid，公告、更正、成交各是一条带时间戳的 release。", "take": "本站 13 个字段向它靠拢；t2 试跑已验证 15 条能转成 OCDS release。"},
+    {"org": "Open Contracting Partnership", "region": "国际", "title": "Open Contracting Partnership", "url": "https://www.open-contracting.org/", "lang": "en", "year": "—", "what": "推动政府采购数据开放的跨国合作组织，维护 OCDS 并发布各国实践。", "take": "找“养老服务这类社会服务怎么开放采购数据”的案例库。"},
+    {"org": "Open Contracting Partnership", "region": "国际", "title": "Open Contracting for Infrastructure Data Standard（OC4IDS）", "url": "https://standard.open-contracting.org/infrastructure/", "lang": "en", "year": "持续更新", "what": "在 OCDS 之上，针对工程项目追加字段：项目、合同、履约进度互相关联。", "take": "适老化改造是“一户一个小工程”，可以借它把项目与合同挂在一起。"},
+    {"org": "欧盟", "region": "欧盟", "title": "Directive 2014/24/EU（公共采购指令）", "url": "https://eur-lex.europa.eu/eli/dir/2014/24/oj", "lang": "en", "year": "2014", "what": "欧盟公共采购的基础法律，规定了门槛、程序和公告义务。", "take": "对照看社会服务采购在别的法域怎么设门槛和程序。"}
+   ]
+  },
+  {
+   "key": "care",
+   "zh": "长期照护与老年人评估",
+   "desc": "服务按“评估结果”定价，是几个国家的共同做法。",
+   "items": [
+    {"org": "国家市场监督管理总局、国家标准化管理委员会", "region": "中国", "title": "GB/T 42195-2022《老年人能力评估规范》", "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=D8A0B4F27794EC73C511F1B948103256", "lang": "zh", "year": "2022", "what": "推荐性国家标准：按自理能力、基础运动能力、精神状态、感知觉与社会参与四个维度评估，结果分五档。", "take": "“浴前评估”“改造前评估”可以引用同一个国标，评估字段也能统一。"},
+    {"org": "韩国国民健康保险公团", "region": "韩国", "title": "장기요양보험（老人长期疗养保险）", "url": "https://www.longtermcare.or.kr/npbs/", "lang": "ko", "year": "2008 年实施", "what": "韩国长期疗养保险的官方站点：认证等级、服务类型、本人负担比例都在这里查。", "take": "按认证等级决定服务量和自付比例，而不是按项目打包。"},
+    {"org": "美国卫生与公众服务部老龄化管理局（ACL）", "region": "美国", "title": "Older Americans Act（美国老年人法）", "url": "https://acl.gov/about-acl/authorizing-statutes/older-americans-act", "lang": "en", "year": "1965 年立法", "what": "联邦层面为老年人提供居家与社区服务的授权法律，是各州居家服务项目的资金来源。", "take": "看“居家协助”怎么被定义成可购买的服务类别。"},
+    {"org": "美国疾病控制与预防中心（CDC）", "region": "美国", "title": "STEADI（老年人跌倒预防）", "url": "https://www.cdc.gov/steadi/about/index.html", "lang": "en", "year": "—", "what": "给医务人员的跌倒风险筛查流程：筛查、评估、干预三步。", "take": "助浴前评估、改造前评估可以直接借它的风险因素清单。"}
+   ]
+  },
+  {
+   "key": "aging",
+   "zh": "健康老龄化",
+   "desc": "世界卫生组织的两个总纲。",
+   "items": [
+    {"org": "世界卫生组织", "region": "国际", "title": "联合国健康老龄化十年（2021–2030）", "url": "https://www.who.int/initiatives/decade-of-healthy-ageing", "lang": "en", "year": "2020 年发起", "what": "十年行动的协作平台，四个行动方向：反对年龄歧视、年龄友好环境、以人为本的整合照护、长期照护。", "take": "写项目背景时引用；“年龄友好环境”的清单可用来对照适老化改造的范围。"},
+    {"org": "世界卫生组织", "region": "国际", "title": "Integrated Care for Older People（ICOPE）指南", "url": "https://www.who.int/publications/i/item/9789241515511", "lang": "en", "year": "2017", "what": "老年人综合照护指南：以内在能力下降为线索做评估和分级照护。", "take": "“评估—分级—匹配服务”的流程，对应本站的评估字段和分类。"}
+   ]
+  },
+  {
+   "key": "a11y",
+   "zh": "适老与无障碍界面",
+   "desc": "经办人和老人家属都要能看清、能读屏。",
+   "items": [
+    {"org": "W3C", "region": "国际", "title": "Web Content Accessibility Guidelines（WCAG）2.2", "url": "https://www.w3.org/TR/WCAG22/", "lang": "en", "year": "2023", "what": "网页无障碍的国际标准：可感知、可操作、可理解、稳健四原则，含对比度、焦点、目标尺寸等可量化要求。", "take": "本站把正文对比度做到 4.5:1 以上、点击区不小于 44×44，依据就是它。"},
+    {"org": "W3C", "region": "国际", "title": "WAI-ARIA Authoring Practices Guide（APG）", "url": "https://www.w3.org/WAI/ARIA/apg/patterns/", "lang": "en", "year": "持续更新", "what": "分段控件、开关、复选框、选项卡等常见控件的键盘操作和读屏写法示例。", "take": "本站的分段控件、开关和清单复选框按它的模式实现。"}
+   ]
+  },
+  {
+   "key": "cn",
+   "zh": "国内核对入口",
+   "desc": "本站每条案例都还没有原文链接，核对要回到这两个官方网站。",
+   "items": [
+    {"org": "财政部", "region": "中国", "title": "中国政府采购网", "url": "https://www.ccgp.gov.cn/", "lang": "zh", "year": "—", "what": "政府采购公告的官方发布平台，招标、成交、更正公告都在这里。", "take": "给 15 条案例补原文链接的地方；补齐之前，每条都只能算线索。"},
+    {"org": "民政部", "region": "中国", "title": "中华人民共和国民政部", "url": "https://www.mca.gov.cn/", "lang": "zh", "year": "—", "what": "养老服务政策的主管部委网站，居家养老、适老化改造的政策文件在这里查。", "take": "查补贴标准、改造对象范围等政策口径。"}
+   ]
+  }
+ ]
+}

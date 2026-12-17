@@ -1,5 +1,8 @@
 /* 养老与生活协助采购案例：全部来源：用户 Grok 对话（2026-12 导出），未独立核验。budget 单位万元；uMin/uMax 单位元。不是检索原始公告所得。 */
-var CAT = {"bath":{"zh":"助浴服务","color":"#0f7c8c"},"home":{"zh":"居家生活协助","color":"#e8741e"},"adapt":{"zh":"适老化改造","color":"#f2b705"},"coord":{"zh":"预约与服务协调","color":"#c4352b"}};
+/* color：浅底用（白底、浅灰底对比度均 ≥ 4.5:1）；onDark：深底用（黑底、深灰底均 ≥ 4.5:1）。图标名见 src/icons.json。 */
+var CAT = {"bath":{"zh":"助浴服务","short":"助浴","icon":"bath","color":"#0c7686","onDark":"#5ac8fa"},"home":{"zh":"居家生活协助","short":"居家","icon":"house-heart","color":"#b04e00","onDark":"#ff9f0a"},"adapt":{"zh":"适老化改造","short":"改造","icon":"grab-bar","color":"#197a32","onDark":"#30d158"},"coord":{"zh":"预约与服务协调","short":"预约","icon":"calendar-clock","color":"#7a3db8","onDark":"#c084fc"}};
+/* 图表里用的项目简称；name 字段保持原样。 */
+var SHORT = {"B01":"北京丰台","B02":"西安","B03":"泗阳","B04":"安徽·浴暖桑榆","B05":"重庆黔江","H01":"长沙芙蓉区","H02":"东台","H03":"抚顺","H04":"福州晋安","A01":"多地改造","A02":"重庆焕新","A03":"营山","A04":"浙江/江西","C01":"铜川","C02":"石嘴山"};
 var PRICE = {"bath":{"min":35,"max":430,"unit":"人次","def":100},"home":{"min":30,"max":80,"unit":"次/小时","def":40},"adapt":{"min":1000,"max":3000,"unit":"户","def":3000},"coord":{"min":0,"max":0,"unit":"项目","def":0}};
 var ACC = {
  "common": [
@@ -55,4 +58,4 @@ var RECORDS = [
 {"id":"C01","cat":"coord","name":"铜川市智慧社区居家养老平台","prov":"陕西","year":null,"budget":209.7,"uMin":null,"uMax":null,"unit":"项目","qty":"平台建设","settle":"项目","acc":["服务商管理、预约派单、健康档案、应急响应"],"std":"","src":"用户 Grok 对话，未独立核验"},
 {"id":"C02","cat":"coord","name":"石嘴山养老平台运维（含市级指挥调度）","prov":"宁夏","year":null,"budget":60,"uMin":null,"uMax":null,"unit":"项目","qty":"平台运维","settle":"项目","acc":["数据实时/定期上传","响应时效","监管接口对接"],"std":"","src":"用户 Grok 对话，未独立核验"}
 ];
-if (typeof module !== 'undefined') module.exports = { CAT, PRICE, ACC, RECORDS };
+if (typeof module !== 'undefined') module.exports = { CAT, PRICE, ACC, RECORDS, SHORT };

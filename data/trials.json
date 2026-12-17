@@ -1,0 +1,35 @@
+[
+ {
+  "id": "t1",
+  "tool": "sqlite-utils 4.4 + datasette 0.65.7",
+  "repos": ["simonw/datasette", "simonw/sqlite-utils"],
+  "did": "15 条案例建 SQLite 库、开 FTS5 全文索引，用 datasette --get 查询（不启动对外服务）",
+  "result": "15 行入库，助浴类 5 行，按类汇总正常。FTS 搜“一户一档”1 条；但搜“助浴”只命中 3 条，子串匹配是 7 条。",
+  "status": "实测通过（中文检索有缺口）",
+  "ok": true,
+  "key": [["15", "行入库"], ["3 / 7", "FTS 命中 / 应命中"]],
+  "file": "trials/t1_result.json"
+ },
+ {
+  "id": "t2",
+  "tool": "open-contracting/standard 1.1.5 release-schema",
+  "repos": ["open-contracting/standard"],
+  "did": "把 15 条转成 OCDS release，用 jsonschema 校验",
+  "result": "15 条全部通过；2 个故意写错的反例都被拒绝。验收条件、结算方式在 OCDS 里没有现成字段，要放扩展。",
+  "status": "实测通过",
+  "ok": true,
+  "key": [["15 / 15", "通过校验"], ["2 / 2", "反例被拦下"]],
+  "file": "trials/t2_result.json"
+ },
+ {
+  "id": "t3",
+  "tool": "itemsapi/itemsjs 2.4.4",
+  "repos": ["itemsapi/itemsjs"],
+  "did": "15 条做分面 + 关键词检索",
+  "result": "分面 4 类正确。中文查询“助浴”“一户一档”都是 0 条，它默认按空格分词。",
+  "status": "实测通过（中文需自带分词）",
+  "ok": true,
+  "key": [["4", "类分面正确"], ["0", "中文查询命中"]],
+  "file": "trials/t3_result.json"
+ }
+]
