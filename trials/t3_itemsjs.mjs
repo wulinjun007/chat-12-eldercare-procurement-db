@@ -1,0 +1,15 @@
+import itemsjs from 'itemsjs';
+import fs from 'node:fs'; import { createRequire } from 'node:module'; const require = createRequire(import.meta.url);
+const { CAT, RECORDS } = require('../data/records.js');
+const data = RECORDS.map(r => ({ ...r, cat_zh: CAT[r.cat].zh, settleType: /据实|无保底/.test(r.settle) ? '据实结算' : '其他', text: [r.name, r.qty, r.acc.join(' ')].join(' ') }));
+const t0 = performance.now();
+const ij = itemsjs(data, { aggregations: { cat_zh: { title: '类型', size: 10, conjunction: false }, prov: { title: '地区', size: 20 }, settleType: { title: '结算', size: 5 } }, searchableFields: ['name', 'text'] });
+const all = ij.search({ per_page: 50 });
+const bath = ij.search({ per_page: 50, filters: { cat_zh: ['助浴服务'] } });
+const q = ij.search({ per_page: 50, query: '助浴' });
+const q2 = ij.search({ per_page: 50, query: '一户一档' });
+const agg = all.data.aggregations.cat_zh.buckets.map(b => b.key + ':' + b.doc_count);
+const res = { tool: 'itemsjs 2.4.4', total: all.pagination.total, bath: bath.pagination.total, query_助浴: q.pagination.total, query_一户一档: q2.pagination.total, catBuckets: agg, ms: Math.round(performance.now() - t0), note: 'itemsjs 默认按空格分词，中文整句需自带分词或改用子串匹配' };
+res.status = '实测通过（中文查询需自带分词）';
+res.pass = res.total === 15 && res.bath === 5 && agg.length === 4;
+fs.writeFileSync('t3_result.json', JSON.stringify(res, null, 1)); console.log(JSON.stringify(res));

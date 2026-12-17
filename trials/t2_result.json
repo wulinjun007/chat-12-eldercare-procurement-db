@@ -1,0 +1,13 @@
+{
+ "tool": "open-contracting/standard release-schema + jsonschema",
+ "schemaTitle": "Schema for an Open Contracting Release",
+ "releases": 15,
+ "invalid": 0,
+ "sampleErrors": {},
+ "negativeCasesRejected": [
+  true,
+  true
+ ],
+ "unmapped": "验收条件、结算方式在 OCDS 里没有现成字段，需放 tender.description 或扩展",
+ "pass": true
+}

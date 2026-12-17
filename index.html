@@ -1,0 +1,1053 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>养老采购案例检索台 · 助浴 / 居家 / 适老化</title>
+<meta name="description" content="15 条养老与生活协助采购案例（来自对话，未独立核验）：分面检索、预算估算、验收清单、CSV 导出。">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-bath" viewBox="0 0 48 48"><path d="M6 26h36v4a10 10 0 0 1-10 10H16A10 10 0 0 1 6 30z" fill="currentColor"/><path d="M12 26V10a4 4 0 0 1 8 0" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="26" cy="12" r="2.5" fill="currentColor"/><circle cx="30" cy="18" r="2.5" fill="currentColor"/></symbol>
+  <symbol id="i-home" viewBox="0 0 48 48"><path d="M6 22 24 7l18 15" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M11 20v20h26V20" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M24 36s-7-4.5-7-9a3.6 3.6 0 0 1 7-1.4A3.6 3.6 0 0 1 31 27c0 4.5-7 9-7 9z" fill="currentColor"/></symbol>
+  <symbol id="i-adapt" viewBox="0 0 48 48"><path d="M8 14h20a6 6 0 0 1 6 6v20" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><path d="M6 42h36" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="8" cy="14" r="3" fill="currentColor"/></symbol>
+  <symbol id="i-coord" viewBox="0 0 48 48"><rect x="7" y="10" width="34" height="30" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><path d="M7 19h34M16 6v8M32 6v8" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><path d="m17 29 5 5 9-10" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+</svg>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="#top"><span class="plate">40</span>养老采购案例库</a>
+    <nav aria-label="页面导航"><a href="#tool">检索</a><a href="#est">估算</a><a href="#acc">验收清单</a><a href="#report">报告</a><a href="#verify">验证</a></nav>
+  </div>
+</header>
+<main id="top">
+<section class="wrap hero">
+  <div class="sign big">
+    <p class="sign-k">资产 40 · 养老与生活协助</p>
+    <h1><span class="ph">同类项目</span><span class="ph">花了多少钱，</span><span class="ph">怎么验收，</span><span class="ph">先查这里</span></h1>
+    <p>助浴、居家生活协助、适老化改造、预约与服务协调，四类 15 条采购案例，统一成 13 个字段。可筛选、可估算预算、可生成验收清单。</p>
+    <p class="notice"><b>注意</b> 全部案例来自一段 Grok 对话，未独立核验，也没有原文链接。用来找方向可以，引用前请回原公告核对。</p>
+    <div class="arrows"><a href="#tool" class="go">→ 检索案例</a><a href="#est" class="go alt">→ 估算预算</a></div>
+  </div>
+  <figure class="photo">
+    <img src="media/hero-ai.svg" alt="装有橙色扶手和淋浴椅的适老化浴室" width="640" height="480">
+    <figcaption><span class="ai">AI 生成</span> 示意图，不对应任何真实项目</figcaption>
+  </figure>
+</section>
+
+<section id="tool" class="wrap" aria-label="采购案例检索台">
+  <h2 class="zone"><span class="zone-no">A</span>检索案例</h2>
+  <div class="grid">
+    <aside class="filters sign">
+      <label class="lab" for="q">关键词（空格分隔，需同时包含）</label>
+      <input id="q" type="search" placeholder="例如：一户一档 照片">
+      <p class="lab">服务类型</p>
+      <div id="catBtns" class="cat-btns"></div>
+      <p class="lab">地区</p>
+      <div id="provs" class="provs"></div>
+      <label class="tick"><input id="hasBudget" type="checkbox"> 只看写了预算的</label>
+      <label class="tick"><input id="noFloor" type="checkbox"> 只看据实结算 / 无保底</label>
+      <div class="btns"><button id="reset" type="button" class="b b-ghost">清空条件</button><button id="csv" type="button" class="b b-teal">导出 CSV</button></div>
+    </aside>
+    <div>
+      <p id="count" class="count" aria-live="polite"></p>
+      <ul id="list" class="cards"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="est" class="wrap">
+  <h2 class="zone"><span class="zone-no o">B</span>估算预算 <small>结果是建议值，不是报价</small></h2>
+  <div class="grid2">
+    <form id="estForm" class="sign" onsubmit="return false">
+      <label class="lab" for="eCat">服务类型</label>
+      <select id="eCat"><option value="bath">助浴服务（元/人次）</option><option value="home">居家生活协助（元/次或小时）</option><option value="adapt">适老化改造（元/户）</option><option value="coord">预约与服务协调</option></select>
+      <div class="two">
+        <label><span class="lab">服务人数</span><input id="ePeople" type="number" min="1" value="50" inputmode="numeric"></label>
+        <label id="timesWrap"><span class="lab">每人每年次数</span><input id="eTimes" type="number" min="1" value="12" inputmode="numeric"></label>
+        <label><span class="lab">单价（元）</span><input id="eUnit" type="number" min="0" value="100" inputmode="numeric"></label>
+        <label><span class="lab">管理费（%）</span><input id="eMgmt" type="number" min="0" max="50" value="8" inputmode="numeric"></label>
+        <label><span class="lab">每人保险（元）</span><input id="eIns" type="number" min="0" value="30" inputmode="numeric"></label>
+      </div>
+      <p id="eRange" class="hint"></p>
+    </form>
+    <div class="sign dark" aria-live="polite">
+      <p class="lab light">预算合计</p>
+      <p id="eTotal" class="total">—</p>
+      <p id="ePer" class="per"></p>
+      <div class="peer"><div id="peerBar" class="peer-bar"></div><p id="peerTxt" class="hint light"></p></div>
+      <ul id="eWarn" class="warns"></ul>
+    </div>
+  </div>
+</section>
+
+<section id="acc" class="wrap">
+  <h2 class="zone"><span class="zone-no y">C</span>验收清单</h2>
+  <div class="sign">
+    <div class="acc-top"><label class="lab" for="aCat">按服务类型生成</label><select id="aCat"><option value="bath">助浴服务</option><option value="home">居家生活协助</option><option value="adapt">适老化改造</option><option value="coord">预约与服务协调</option></select><button id="copy" type="button" class="b b-ghost">复制清单</button><span id="copied" class="hint" role="status"></span></div>
+    <ol id="accList" class="acc"></ol>
+    <p class="hint">清单由对话里各地案例的验收要求归纳而来（来源：用户 Grok 对话，未独立核验），条款前的方框可以勾选，勾选状态不保存。</p>
+  </div>
+</section>
+
+<section class="wrap pair">
+  <figure class="photo">
+    <img src="media/sketch-ai.svg" alt="写字板上的验收清单与改造前后对比照片" width="640" height="480" loading="lazy">
+    <figcaption><span class="ai">AI 生成</span> 示意图：一户一档的清单与前后照片</figcaption>
+  </figure>
+  <div class="sign">
+    <h3>为什么先做“验收清单”</h3>
+    <p>对话里各地的验收写法很像：服务记录签字、一户一档、前后照片、满意度回访、抽查。服务商最容易在这里被扣款，经办人最容易在这里走过场。把它做成可勾选的清单，比再多一张价格表更有用（推断）。</p>
+  </div>
+</section>
+
+<section id="repos" class="wrap">
+  <h2 class="zone"><span class="zone-no r">D</span>14 个仓库评分卡</h2>
+  <p class="hint">分数为推断；最新提交与许可证于 2026-12-17 读取。</p>
+  <div class="figs"><figure><img src="media/repos/01.svg" alt="simonw/datasette 评分卡" loading="lazy" width="600" height="340"><figcaption>#1 simonw/datasette · 实测通过</figcaption></figure><figure><img src="media/repos/02.svg" alt="simonw/sqlite-utils 评分卡" loading="lazy" width="600" height="340"><figcaption>#2 simonw/sqlite-utils · 实测通过</figcaption></figure><figure><img src="media/repos/03.svg" alt="open-contracting/standard 评分卡" loading="lazy" width="600" height="340"><figcaption>#3 open-contracting/standard · 实测通过</figcaption></figure><figure><img src="media/repos/04.svg" alt="itemsapi/itemsjs 评分卡" loading="lazy" width="600" height="340"><figcaption>#4 itemsapi/itemsjs · 实测通过</figcaption></figure><figure><img src="media/repos/05.svg" alt="simonw/datasette-lite 评分卡" loading="lazy" width="600" height="340"><figcaption>#5 simonw/datasette-lite · 官方演示可见</figcaption></figure><figure><img src="media/repos/06.svg" alt="frictionlessdata/frictionless-py 评分卡" loading="lazy" width="600" height="340"><figcaption>#6 frictionlessdata/frictionless-py · 源码或文档可见</figcaption></figure><figure><img src="media/repos/07.svg" alt="open-contracting/kingfisher-collect 评分卡" loading="lazy" width="600" height="340"><figcaption>#7 open-contracting/kingfisher-collect · 源码或文档可见</figcaption></figure><figure><img src="media/repos/08.svg" alt="jsvine/pdfplumber 评分卡" loading="lazy" width="600" height="340"><figcaption>#8 jsvine/pdfplumber · 源码或文档可见</figcaption></figure><figure><img src="media/repos/09.svg" alt="scrapy/scrapy 评分卡" loading="lazy" width="600" height="340"><figcaption>#9 scrapy/scrapy · 源码或文档可见</figcaption></figure><figure><img src="media/repos/10.svg" alt="apify/crawlee 评分卡" loading="lazy" width="600" height="340"><figcaption>#10 apify/crawlee · 源码或文档可见</figcaption></figure><figure><img src="media/repos/11.svg" alt="datacontract/datacontract-cli 评分卡" loading="lazy" width="600" height="340"><figcaption>#11 datacontract/datacontract-cli · 源码或文档可见</figcaption></figure><figure><img src="media/repos/12.svg" alt="nextapps-de/flexsearch 评分卡" loading="lazy" width="600" height="340"><figcaption>#12 nextapps-de/flexsearch · 源码或文档可见</figcaption></figure><figure><img src="media/repos/13.svg" alt="meilisearch/meilisearch 评分卡" loading="lazy" width="600" height="340"><figcaption>#13 meilisearch/meilisearch · 源码或文档可见</figcaption></figure><figure><img src="media/repos/14.svg" alt="OpenDataServices/cove 评分卡" loading="lazy" width="600" height="340"><figcaption>#14 OpenDataServices/cove · 待核验</figcaption></figure></div>
+</section>
+
+<section id="report" class="wrap doc">
+<p>在线页面：<a href="https://wulinjun007.github.io/chat-12-eldercare-procurement-db/">https://wulinjun007.github.io/chat-12-eldercare-procurement-db/</a><br>仓库：<a href="https://github.com/wulinjun007/chat-12-eldercare-procurement-db">https://github.com/wulinjun007/chat-12-eldercare-procurement-db</a><br>来源对话：用户 Grok 对话「养老采购数据库检索」（导出于 /workspace/grok_chats/12.md）</p>
+<blockquote>
+<p><strong>数据来源说明</strong>：本站 15 条采购案例、价格区间、验收要点全部摘自这段 Grok 对话。来源：用户 Grok 对话，未独立核验。按约定，这次没有访问中国政府采购网或任何第三方平台，所以每条案例都没有原文链接，使用前必须回原公告逐条核对。价格、阈值标「建议值」，判断标「推断」。时间均为上海时间。</p>
+</blockquote>
+<h2>01 需求重写</h2>
+<h3>专家 4 问</h3>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>回答</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>这个数据库给谁用？</td>
+<td>三类人：想投标居家养老 / 助浴 / 适老化项目的小服务商；做智慧养老平台的产品经理；街道和民政的经办人（写采购需求时参考同类项目）。共同需要是“同类项目花了多少钱、怎么验收”（推断）。</td>
+</tr>
+<tr>
+<td>“真实采购需求”的最小记录单位是什么？</td>
+<td>一个采购包：地区、年份、品类、预算（万元）、单价区间、计价单位、数量要求、结算方式、验收条款、引用标准、原文链接。缺原文链接的记录只能算线索。</td>
+</tr>
+<tr>
+<td>最难的部分在哪？</td>
+<td>不是搜集，而是核验与归一：同样是“助浴”，有按人次、按月、按包的；有的写最高限价，有的写成交价。不归一单位就没法比较（推断）。</td>
+</tr>
+<tr>
+<td>交付成什么形态？</td>
+<td>一个可检索、可估算、可导出的小库：结构化记录 + 检索台 + 预算估算 + 验收清单生成。数据格式向 OCDS 开放合同数据标准靠拢，以后能接入更多来源。</td>
+</tr>
+</tbody></table>
+<h3>重写后的需求（①–⑤）</h3>
+<p>① 目标：把助浴、居家生活协助、适老化改造、预约与服务协调四类公开采购案例整理成统一字段的小数据库，让使用者在 1 分钟内查到同类项目的预算区间和验收要求。<br>② 范围：首批 15 条（全部来自对话，未核验）；字段 13 个；四类各有单价区间与验收清单模板；与 08 号“采购信号”站分工——本站只做养老与生活协助。<br>③ 交付物：网页「采购案例检索台」（分面筛选 + 关键词 + 预算估算 + 验收清单 + CSV 导出）、本报告、可复跑的 datasette / OCDS 试跑脚本。<br>④ 验收：检索与估算单测 25 条全过；中文关键词检索结果与子串匹配一致；CSV 13 列可被表格软件打开；每条记录带“未独立核验”标记；页面 HTTP 200。<br>⑤ 约束：不抓取第三方平台；不展示任何个人信息；预算估算只是建议值，不能当报价；正式使用前逐条补原文链接。</p>
+<h3>和 HMI 主线的关系</h3>
+<p>关系较弱：这是 B2G 数据产品，不是座舱交互。可迁移的只有两点：适老化“大字、高对比、少层级”的界面规范（与座舱驾驶中可读性要求相通），以及服务预约调度流程的状态设计（推断）。建议把它当副业数据资产，不放进 HMI 作品集主线。</p>
+<h2>02 年薪分层 AI 思维（全部为推断）</h2>
+<table>
+<thead>
+<tr>
+<th>层级</th>
+<th>怎么用 AI 做这件事</th>
+<th>评估闭环</th>
+<th>对抗检查</th>
+<th>目标函数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>30–80w</td>
+<td>让 AI 搜一遍公告并列表（就是这段 Grok 对话）</td>
+<td>抽 3 条回原文核对</td>
+<td>问 AI“哪几条你最不确定”</td>
+<td>条数</td>
+</tr>
+<tr>
+<td>100–300w</td>
+<td>统一字段 + 单位归一 + 检索估算工具（本站）</td>
+<td>每条记录核验状态；估算结果与新公告比对误差</td>
+<td>故意喂单位混乱的记录，看归一是否出错</td>
+<td>核验率、估算误差</td>
+</tr>
+<tr>
+<td>500w–千万</td>
+<td>订阅式采购情报：新公告自动摘录 → 人工复核 → 推送给服务商</td>
+<td>订阅用户的投标命中率</td>
+<td>防止摘录幻觉：每个数字必须能定位到原文段落</td>
+<td>付费续订率</td>
+</tr>
+<tr>
+<td>上亿</td>
+<td>养老服务供需平台：采购、派单、验收数据闭环</td>
+<td>服务质量与财政绩效评价</td>
+<td>合规审计、数据安全</td>
+<td>服务覆盖人数 × 质量</td>
+</tr>
+</tbody></table>
+<p>注：层级只是思维方式对照，不代表做这件事能挣到对应收入。</p>
+<h2>03 GitHub 仓库核验</h2>
+<p>核验时间 2026-12-17 15:01 上海时间；通过 GitHub 连接器逐个读取仓库信息与最新提交，串行、间隔 ≥1.1 秒；GitHub 显示 NOASSERTION 的仓库另读了 LICENSE 原文。选的是“采集 → 结构化 → 校验 → 发布 → 检索”这条链上的工具。分数是我按本方向需要打的，属于推断。爬虫类工具（scrapy、crawlee、kingfisher-collect）只评估、不试跑，因为这次约定不抓第三方平台。</p>
+<p>权重：适配 40 / 协同 30 / 追踪恢复 20 / 维护许可 10。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>仓库</th>
+<th>★</th>
+<th>许可证</th>
+<th>最新提交（上海时间）</th>
+<th>适配/协同/追踪/维护</th>
+<th>总分</th>
+<th>标注</th>
+<th>用途</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td><a href="https://github.com/simonw/datasette">simonw/datasette</a></td>
+<td>11823</td>
+<td>Apache-2.0</td>
+<td>1b5acfa · 2026-12-17 00:07</td>
+<td>36 / 26 / 16 / 10</td>
+<td><strong>88</strong></td>
+<td>实测通过</td>
+<td>把案例库发布成可查询网页 + JSON API</td>
+<td>t1：按类型筛选 5 条；发现中文全文检索漏召回（助浴 3/7）</td>
+</tr>
+<tr>
+<td>2</td>
+<td><a href="https://github.com/simonw/sqlite-utils">simonw/sqlite-utils</a></td>
+<td>2292</td>
+<td>Apache-2.0</td>
+<td>ede1f8f · 2026-12-15 06:40</td>
+<td>36 / 24 / 16 / 10</td>
+<td><strong>86</strong></td>
+<td>实测通过</td>
+<td>CSV/JSON 一条命令入库 + 全文索引</td>
+<td>t1：15 条入库，FTS5 建索引</td>
+</tr>
+<tr>
+<td>3</td>
+<td><a href="https://github.com/open-contracting/standard">open-contracting/standard</a></td>
+<td>162</td>
+<td>Apache-2.0（LICENSE 原文）</td>
+<td>e21c055 · 2026-12-09 11:33</td>
+<td>34 / 26 / 14 / 8</td>
+<td><strong>82</strong></td>
+<td>实测通过</td>
+<td>OCDS 开放合同数据标准：统一字段与编号</td>
+<td>t2：15 条转 OCDS release 全部通过校验，2 个反例被拦下</td>
+</tr>
+<tr>
+<td>4</td>
+<td><a href="https://github.com/itemsapi/itemsjs">itemsapi/itemsjs</a></td>
+<td>410</td>
+<td>Apache-2.0</td>
+<td>c0c7587 · 2026-11-17 00:36</td>
+<td>32 / 22 / 12 / 9</td>
+<td><strong>75</strong></td>
+<td>实测通过</td>
+<td>浏览器内分面检索（类型/地区/结算）</td>
+<td>t3：分面正确；中文关键词检索 0 命中，需自带分词</td>
+</tr>
+<tr>
+<td>5</td>
+<td><a href="https://github.com/simonw/datasette-lite">simonw/datasette-lite</a></td>
+<td>425</td>
+<td>Apache-2.0</td>
+<td>6c1a3ee · 2026-12-16 14:17</td>
+<td>30 / 24 / 12 / 9</td>
+<td><strong>75</strong></td>
+<td>官方演示可见</td>
+<td>纯浏览器跑 Datasette（Pyodide），免服务器</td>
+<td>未试跑</td>
+</tr>
+<tr>
+<td>6</td>
+<td><a href="https://github.com/frictionlessdata/frictionless-py">frictionlessdata/frictionless-py</a></td>
+<td>864</td>
+<td>MIT</td>
+<td>a89290d · 2026-11-24 19:54</td>
+<td>28 / 22 / 14 / 10</td>
+<td><strong>74</strong></td>
+<td>源码或文档可见</td>
+<td>数据包描述与字段校验</td>
+<td>未试跑</td>
+</tr>
+<tr>
+<td>7</td>
+<td><a href="https://github.com/open-contracting/kingfisher-collect">open-contracting/kingfisher-collect</a></td>
+<td>23</td>
+<td>BSD-3-Clause</td>
+<td>84a11c5 · 2026-12-12 14:28</td>
+<td>30 / 20 / 15 / 8</td>
+<td><strong>73</strong></td>
+<td>源码或文档可见</td>
+<td>按 OCDS 批量采集各国采购数据的爬虫框架</td>
+<td>只覆盖已发布 OCDS 的数据源，未试跑</td>
+</tr>
+<tr>
+<td>8</td>
+<td><a href="https://github.com/jsvine/pdfplumber">jsvine/pdfplumber</a></td>
+<td>10982</td>
+<td>MIT</td>
+<td>af4c1b1 · 2026-11-21 10:32</td>
+<td>30 / 18 / 14 / 10</td>
+<td><strong>72</strong></td>
+<td>源码或文档可见</td>
+<td>从招标/成交 PDF 抽表格与验收条款</td>
+<td>未试跑</td>
+</tr>
+<tr>
+<td>9</td>
+<td><a href="https://github.com/scrapy/scrapy">scrapy/scrapy</a></td>
+<td>65915</td>
+<td>BSD-3-Clause</td>
+<td>585bfec · 2026-12-17 03:36</td>
+<td>26 / 20 / 16 / 10</td>
+<td><strong>72</strong></td>
+<td>源码或文档可见</td>
+<td>通用爬虫框架（需遵守站点规则）</td>
+<td>本次未抓取任何站点</td>
+</tr>
+<tr>
+<td>10</td>
+<td><a href="https://github.com/apify/crawlee">apify/crawlee</a></td>
+<td>26771</td>
+<td>Apache-2.0</td>
+<td>0fc9ed9 · 2026-12-17 00:52</td>
+<td>24 / 20 / 16 / 10</td>
+<td><strong>70</strong></td>
+<td>源码或文档可见</td>
+<td>带队列与重试的抓取框架</td>
+<td>本次未抓取任何站点</td>
+</tr>
+<tr>
+<td>11</td>
+<td><a href="https://github.com/datacontract/datacontract-cli">datacontract/datacontract-cli</a></td>
+<td>1137</td>
+<td>MIT</td>
+<td>91544c8 · 2026-12-14 18:22</td>
+<td>22 / 20 / 14 / 10</td>
+<td><strong>66</strong></td>
+<td>源码或文档可见</td>
+<td>数据契约测试，适合库更新时守字段</td>
+<td>未试跑</td>
+</tr>
+<tr>
+<td>12</td>
+<td><a href="https://github.com/nextapps-de/flexsearch">nextapps-de/flexsearch</a></td>
+<td>13822</td>
+<td>Apache-2.0</td>
+<td>f7ed963 · 2026-05-29 16:32</td>
+<td>26 / 18 / 12 / 9</td>
+<td><strong>65</strong></td>
+<td>源码或文档可见</td>
+<td>前端全文检索，支持自定义分词</td>
+<td>未试跑</td>
+</tr>
+<tr>
+<td>13</td>
+<td><a href="https://github.com/meilisearch/meilisearch">meilisearch/meilisearch</a></td>
+<td>60233</td>
+<td>MIT + BSL-1.1（部分）</td>
+<td>aec2b6e · 2026-12-16 16:00</td>
+<td>24 / 20 / 14 / 6</td>
+<td><strong>64</strong></td>
+<td>源码或文档可见</td>
+<td>服务端检索，中文分词较好</td>
+<td>MIT 为主，部分企业版为 BSL 1.1（已读 LICENSE）</td>
+</tr>
+<tr>
+<td>14</td>
+<td><a href="https://github.com/OpenDataServices/cove">OpenDataServices/cove</a></td>
+<td>47</td>
+<td>待核验</td>
+<td>c919f63 · 2026-06-11 18:33</td>
+<td>24 / 18 / 12 / 0</td>
+<td><strong>54</strong></td>
+<td>待核验</td>
+<td>OCDS 等数据的在线转换与校验工具</td>
+<td>GitHub 显示 NOASSERTION，仓库根目录未找到 LICENSE 文件，许可待核验</td>
+</tr>
+</tbody></table>
+<p>每仓一张图：media/repos/01.svg – 14.svg。三分支图：media/branches.svg。</p>
+<p><img src="media/branches.svg" alt="三分支图"></p>
+<h3>Top3 试跑</h3>
+<p>排名前三是 datasette（88）、sqlite-utils（86）、open-contracting/standard（OCDS，82），都在本机跑过：datasette 和 sqlite-utils 是一条流水线，合在 t1 里试。另外加试了第 4 名 itemsjs（75），看它能否直接做前端分面检索。结果文件在 trials/t*_result.json。</p>
+<table>
+<thead>
+<tr>
+<th>试跑</th>
+<th>仓库</th>
+<th>做了什么</th>
+<th>结果</th>
+<th>状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>t1</td>
+<td>simonw/sqlite-utils 4.4 + simonw/datasette 0.65.7</td>
+<td>15 条案例建 SQLite 库、开 FTS5，用 datasette --get 查询（不启动对外服务）</td>
+<td>15 行；助浴类 5 行；按类汇总正常；FTS 搜“一户一档”1 条。但 FTS 搜“助浴”只有 3 条，子串匹配是 7 条</td>
+<td>实测通过（中文检索有缺口）</td>
+</tr>
+<tr>
+<td>t2</td>
+<td>open-contracting/standard 1.1.5 release-schema</td>
+<td>把 15 条转成 OCDS release，用 jsonschema 校验</td>
+<td>15 条全部通过；2 个故意写错的反例都被拒绝；验收条件、结算方式没有对应字段</td>
+<td>实测通过</td>
+</tr>
+<tr>
+<td>t3</td>
+<td>itemsapi/itemsjs 2.4.4</td>
+<td>15 条做分面 + 关键词检索</td>
+<td>分面 4 类正确，8ms；中文查询“助浴”“一户一档”都是 0 条（默认按空格分词）</td>
+<td>实测通过（中文需自带分词）</td>
+</tr>
+</tbody></table>
+<p>复制运行（在 trials/ 目录下）：</p>
+<pre><code class="language-bash">python3 -m venv venv &amp;&amp; venv/bin/pip install datasette==0.65.7 sqlite-utils==4.4 jsonschema
+bash t1_datasette.sh                    # 需把脚本里的 V= 改成你的 venv/bin
+curl -L -o out/release-schema.json https://standard.open-contracting.org/schema/1__1__5/release-schema.json
+venv/bin/python t2_ocds.py
+npm i itemsjs@2.4.4 &amp;&amp; node t3_itemsjs.mjs
+</code></pre>
+<p>结论：中文检索不能直接依赖 FTS5 默认分词或 itemsjs 的空格分词。本站检索台用的是自写的子串 AND 匹配；数据量变大后改用 SQLite trigram 分词（推断）。</p>
+<h3>最值得移植的机制</h3>
+<p><strong>OCDS 的“一个采购流程一个 ocid，每次变更发一条 release”</strong>：采购公告、更正、成交、合同、验收各是一条带时间戳的记录，合并后得到最新状态，历史不丢。养老项目常见“公告预算 → 成交价 → 据实结算”的变化，用这个机制就能同时保留三个数字。发布端用 datasette 把 SQLite 直接变成可查询网页和 JSON 接口。</p>
+<h2>04 第一性原理</h2>
+<table>
+<thead>
+<tr>
+<th>问题</th>
+<th>回答</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1 使用者真正要的是什么？</td>
+<td>一个可信的参考价和一份不会漏项的验收清单，不是一堆公告链接。</td>
+</tr>
+<tr>
+<td>2 什么让数据可信？</td>
+<td>每个数字能追到原文；本站目前做不到（全部未核验），这是最大短板。</td>
+</tr>
+<tr>
+<td>3 为什么必须归一单位？</td>
+<td>人次、小时、户、项目不能直接比较；估算器按品类锁定单位。</td>
+</tr>
+<tr>
+<td>4 预算怎么估？</td>
+<td>人数 × 年服务次数 × 单价 × (1 + 管理费率) + 保险，再与同类案例比较位置。</td>
+</tr>
+<tr>
+<td>5 验收为什么能模板化？</td>
+<td>对话里各地验收高度相似：服务记录签字、一户一档、前后照片、满意度回访、抽查、标准符合性。</td>
+</tr>
+<tr>
+<td>6 最小可验证单元？</td>
+<td>一个品类（助浴）× 一个省 × 10 条带原文链接的记录。</td>
+</tr>
+<tr>
+<td>7 怎么判断有用？</td>
+<td>一位服务商或经办人用它写出一份需求或报价，且事后实际成交价落在估算区间内。</td>
+</tr>
+</tbody></table>
+<p><strong>结论行动</strong>：先只做“助浴”一类：把对话里 5 条助浴案例逐条找到原公告并补链接（手动，人工打开官网，遵守网站规则），核验通过的标“已核验”；同时用估算器对你所在城市做一份 50 人 / 年 12 次的预算草稿，拿给一位做养老服务的熟人看是否合理。核验满 10 条之前不对外发布数据。</p>
+<h2>05 建站说明</h2>
+<ul>
+<li>视觉风格：<strong>导视牌·适老大字</strong>——浅灰墙面底、炭黑圆角导视牌、分区色（青绿 / 扶手橙 / 警示黄 / 急救红）、20px 起的大字和图标，像养老机构走廊的指示牌。与 30 个副业站和其它对话站都不同（已登记在 STYLES_CLAIMED.md），没有紫蓝渐变。</li>
+<li>交互工具：<strong>采购案例检索台</strong>（index.html#tool）。品类、省份分面 + 关键词（子串 AND 匹配，空格分隔）；“只看有预算”“无保底”筛选；结果卡片；预算估算器（人数、次数、单价、管理费、保险 → 总额、人均、与同类案例的位置、越界警告）；按品类生成验收清单（可勾选、可复制）；导出 CSV。</li>
+<li>图片：适老化浴室与验收清单 2 张，均为 AI 生成，已在页面标注。</li>
+<li>部署：main 与 gh-pages 两个分支，Pages 只从 gh-pages 提供，含 .nojekyll。</li>
+</ul>
+<h3>交付物：案例表（来源：用户 Grok 对话，未独立核验）</h3>
+<table>
+<thead>
+<tr>
+<th>编号</th>
+<th>品类</th>
+<th>项目</th>
+<th>地区</th>
+<th>年份</th>
+<th>预算（万元）</th>
+<th>单价</th>
+<th>结算</th>
+<th>引用标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>B01</td>
+<td>助浴服务</td>
+<td>北京丰台区残疾人助浴</td>
+<td>北京</td>
+<td>2025</td>
+<td>68.6</td>
+<td>≤430 元/人次</td>
+<td>按包</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B02</td>
+<td>助浴服务</td>
+<td>西安市民政局特殊困难老年人助浴</td>
+<td>陕西</td>
+<td>2024</td>
+<td>89.5</td>
+<td>—</td>
+<td>成交</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B03</td>
+<td>助浴服务</td>
+<td>泗阳县居家养老（含助浴）</td>
+<td>江苏</td>
+<td>2026</td>
+<td>135</td>
+<td>40 元/人次</td>
+<td>据实结算</td>
+<td>—</td>
+</tr>
+<tr>
+<td>B04</td>
+<td>助浴服务</td>
+<td>安徽老年基金会“浴暖桑榆”</td>
+<td>安徽</td>
+<td>2025</td>
+<td>25</td>
+<td>—</td>
+<td>据实结算，无保底量</td>
+<td>T/CSI 0032—2023（卧床分段式）</td>
+</tr>
+<tr>
+<td>B05</td>
+<td>助浴服务</td>
+<td>重庆黔江“渝老浴”助浴快车</td>
+<td>重庆</td>
+<td>2024</td>
+<td>23.4</td>
+<td>—</td>
+<td>最高限价（比选）</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H01</td>
+<td>居家生活协助</td>
+<td>长沙芙蓉区政府购买居家上门服务</td>
+<td>湖南</td>
+<td>—</td>
+<td>65</td>
+<td>—</td>
+<td>据实结算</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H02</td>
+<td>居家生活协助</td>
+<td>东台市政府购买居家养老</td>
+<td>江苏</td>
+<td>2025</td>
+<td>2000</td>
+<td>40 元/小时</td>
+<td>固定工时单价</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H03</td>
+<td>居家生活协助</td>
+<td>抚顺居家养老上门服务</td>
+<td>辽宁</td>
+<td>2025</td>
+<td>484</td>
+<td>≤1500 元/人</td>
+<td>每人上限 1500 元</td>
+<td>—</td>
+</tr>
+<tr>
+<td>H04</td>
+<td>居家生活协助</td>
+<td>福州晋安区等居家服务</td>
+<td>福建</td>
+<td>—</td>
+<td>—</td>
+<td>100–200 元/月</td>
+<td>指导性目录</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A01</td>
+<td>适老化改造</td>
+<td>多地特殊困难家庭适老化改造（青岛、舒兰、沈阳和平等）</td>
+<td>多地</td>
+<td>—</td>
+<td>—</td>
+<td>≤3000 元/户</td>
+<td>包干</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A02</td>
+<td>适老化改造</td>
+<td>重庆 2025“焕新”适老化补贴</td>
+<td>重庆</td>
+<td>2025</td>
+<td>—</td>
+<td>≤10000 元/人</td>
+<td>补贴</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A03</td>
+<td>适老化改造</td>
+<td>营山县智能适老化</td>
+<td>四川</td>
+<td>2025</td>
+<td>220</td>
+<td>—</td>
+<td>按清单结算</td>
+<td>—</td>
+</tr>
+<tr>
+<td>A04</td>
+<td>适老化改造</td>
+<td>浙江/江西等地适老化补贴</td>
+<td>多地</td>
+<td>2025</td>
+<td>—</td>
+<td>≤3000 元/户</td>
+<td>直补老人账户</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C01</td>
+<td>预约与服务协调</td>
+<td>铜川市智慧社区居家养老平台</td>
+<td>陕西</td>
+<td>—</td>
+<td>209.7</td>
+<td>—</td>
+<td>项目</td>
+<td>—</td>
+</tr>
+<tr>
+<td>C02</td>
+<td>预约与服务协调</td>
+<td>石嘴山养老平台运维（含市级指挥调度）</td>
+<td>宁夏</td>
+<td>—</td>
+<td>60</td>
+<td>—</td>
+<td>项目</td>
+<td>—</td>
+</tr>
+</tbody></table>
+<h3>交付物：单价区间（建议值）</h3>
+<table>
+<thead>
+<tr>
+<th>品类</th>
+<th>区间</th>
+<th>估算默认</th>
+<th>单位</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>助浴服务</td>
+<td>35–430 元</td>
+<td>100</td>
+<td>人次</td>
+</tr>
+<tr>
+<td>居家生活协助</td>
+<td>30–80 元</td>
+<td>40</td>
+<td>次/小时</td>
+</tr>
+<tr>
+<td>适老化改造</td>
+<td>1000–3000 元</td>
+<td>3000</td>
+<td>户</td>
+</tr>
+<tr>
+<td>预约与服务协调</td>
+<td>按项目</td>
+<td>—</td>
+<td>项目</td>
+</tr>
+</tbody></table>
+<p>区间摘自对话（来源：用户 Grok 对话，未独立核验），估算默认值为建议值。</p>
+<h3>交付物：验收清单模板</h3>
+<p><strong>通用</strong>：一户一档（服务对象信息、评估、服务记录）；服务记录由老人或家属签字；满意度回访；平台数据上传、服务记录可追溯；第三方或主管部门抽查；整改义务与质保期写入合同</p>
+<p><strong>助浴服务</strong>：入户至少 2 人，岗前培训含急救常识；浴前评估生命体征，遇禁忌（如血压异常、进食后 1 小时内）不服务；水温控制（约 40℃±2℃）；隐私保护；浴后评估与满意度；风险预案与突发送医</p>
+<p><strong>居家生活协助</strong>：按工时或人次记录，开始/结束时间可核；动态名单管理；重点对象定期探访</p>
+<p><strong>适老化改造</strong>：改造前评估 + 方案确认；完工联合验收（民政 + 街道）；前后对比影像；价格核验（对比电商价，防虚高）；质保 1–3 年</p>
+<p><strong>预约与服务协调</strong>：预约确认时间与需求；派工单签字；响应时效指标；数据接口与监管平台对接；满意度闭环</p>
+<h2>06 100× 分析（只分析，不改代码）</h2>
+<table>
+<thead>
+<tr>
+<th>放大 100 倍的是什么</th>
+<th>会先坏掉什么</th>
+<th>应对（分析）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>记录从 15 条到 1500 条</td>
+<td>前端一次加载全部数据变慢；人工核验跟不上</td>
+<td>改 SQLite + datasette 发布，trigram 分词；核验状态成为一等字段</td>
+</tr>
+<tr>
+<td>来源从 1 段对话到全国公告</td>
+<td>同一项目多次公告重复入库</td>
+<td>按 OCDS ocid 去重，更正公告作为新 release</td>
+</tr>
+<tr>
+<td>地区从 10 省到全部区县</td>
+<td>省份分面太长</td>
+<td>省 → 市二级分面</td>
+</tr>
+<tr>
+<td>用户从 1 人到 100 家服务商</td>
+<td>估算结果被当成报价</td>
+<td>强制展示“建议值”与样本量</td>
+</tr>
+<tr>
+<td>更新从一次到每日</td>
+<td>采集合规风险</td>
+<td>只用官方开放接口或人工摘录；遵守 robots 与频率限制</td>
+</tr>
+<tr>
+<td>字段从 13 个到 50 个</td>
+<td>录入成本暴涨</td>
+<td>只保留比价和验收必需字段</td>
+</tr>
+</tbody></table>
+<h2>07 20 个风险（对照 HMI 主线）</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>风险</th>
+<th>对 HMI 主线影响</th>
+<th>处置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>占用转岗准备时间</td>
+<td>高</td>
+<td>每周上限 2 小时（建议值）</td>
+</tr>
+<tr>
+<td>2</td>
+<td>与 HMI 作品集无关</td>
+<td>中</td>
+<td>不放进作品集主线</td>
+</tr>
+<tr>
+<td>3</td>
+<td>数据全部未核验</td>
+<td>高</td>
+<td>页面与 CSV 每行带标记</td>
+</tr>
+<tr>
+<td>4</td>
+<td>对话数字可能有误</td>
+<td>高</td>
+<td>核验前不对外发布</td>
+</tr>
+<tr>
+<td>5</td>
+<td>抓取违反网站规则</td>
+<td>高</td>
+<td>本次不抓取；以后只用开放接口</td>
+</tr>
+<tr>
+<td>6</td>
+<td>单位不统一导致错估</td>
+<td>中</td>
+<td>品类锁定单位</td>
+</tr>
+<tr>
+<td>7</td>
+<td>估算被当报价</td>
+<td>中</td>
+<td>显著标“建议值”</td>
+</tr>
+<tr>
+<td>8</td>
+<td>个人信息泄露</td>
+<td>中</td>
+<td>只收项目级数据，不收老人信息</td>
+</tr>
+<tr>
+<td>9</td>
+<td>中文检索漏召回</td>
+<td>中</td>
+<td>子串匹配；t1/t3 已暴露问题</td>
+</tr>
+<tr>
+<td>10</td>
+<td>政策变化（补贴标准）</td>
+<td>中</td>
+<td>记录年份，过期提示</td>
+</tr>
+<tr>
+<td>11</td>
+<td>与 08 号站重复</td>
+<td>低</td>
+<td>已划定只做养老</td>
+</tr>
+<tr>
+<td>12</td>
+<td>标准号引用错误</td>
+<td>中</td>
+<td>MZ/T 207—2023 需核对原文</td>
+</tr>
+<tr>
+<td>13</td>
+<td>卖数据的合规问题</td>
+<td>中</td>
+<td>只卖整理与工具，不卖原文</td>
+</tr>
+<tr>
+<td>14</td>
+<td>客户付费意愿低</td>
+<td>中</td>
+<td>先免费给 3 家服务商试用</td>
+</tr>
+<tr>
+<td>15</td>
+<td>竞争对手（招投标信息平台）</td>
+<td>中</td>
+<td>做垂直品类与验收清单差异</td>
+</tr>
+<tr>
+<td>16</td>
+<td>维护断档</td>
+<td>低</td>
+<td>纯前端 + 一份数据文件</td>
+</tr>
+<tr>
+<td>17</td>
+<td>OCDS 缺验收字段</td>
+<td>低</td>
+<td>放扩展字段</td>
+</tr>
+<tr>
+<td>18</td>
+<td>被误认为官方数据</td>
+<td>中</td>
+<td>页脚声明非官方</td>
+</tr>
+<tr>
+<td>19</td>
+<td>适老化大字影响信息密度</td>
+<td>低</td>
+<td>表格用折叠卡片</td>
+</tr>
+<tr>
+<td>20</td>
+<td>估算器参数被滥用</td>
+<td>低</td>
+<td>越界警告</td>
+</tr>
+</tbody></table>
+<h2>08 20 个心智模型 + 额外模型</h2>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>模型</th>
+<th>用法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>第一性原理</td>
+<td>拆到“参考价 + 验收清单”</td>
+</tr>
+<tr>
+<td>2</td>
+<td>可追溯性</td>
+<td>每个数字要能找到原文</td>
+</tr>
+<tr>
+<td>3</td>
+<td>单一事实来源</td>
+<td>一份 records.js 驱动页面与报告</td>
+</tr>
+<tr>
+<td>4</td>
+<td>规范化</td>
+<td>单位归一</td>
+</tr>
+<tr>
+<td>5</td>
+<td>锚定效应</td>
+<td>估算器同时给出同类区间，避免只看一个数</td>
+</tr>
+<tr>
+<td>6</td>
+<td>基础比率</td>
+<td>样本只有 15 条，结论要打折</td>
+</tr>
+<tr>
+<td>7</td>
+<td>幸存者偏差</td>
+<td>能搜到的是公开公告，看不到流标与私下采购</td>
+</tr>
+<tr>
+<td>8</td>
+<td>帕累托</td>
+<td>四类里助浴和适老化需求最集中</td>
+</tr>
+<tr>
+<td>9</td>
+<td>二阶效应</td>
+<td>透明比价会压低虚高报价</td>
+</tr>
+<tr>
+<td>10</td>
+<td>激励相容</td>
+<td>服务商愿意分享成交数据换取工具</td>
+</tr>
+<tr>
+<td>11</td>
+<td>最小可行产品</td>
+<td>只做助浴一类</td>
+</tr>
+<tr>
+<td>12</td>
+<td>冗余校验</td>
+<td>OCDS schema + 人工复核</td>
+</tr>
+<tr>
+<td>13</td>
+<td>版本化</td>
+<td>每次公告变更一条 release</td>
+</tr>
+<tr>
+<td>14</td>
+<td>可及性设计</td>
+<td>大字、高对比，适合经办人和老年用户家属</td>
+</tr>
+<tr>
+<td>15</td>
+<td>默认值效应</td>
+<td>估算器默认用中位单价</td>
+</tr>
+<tr>
+<td>16</td>
+<td>反脆弱</td>
+<td>来源越多越可靠</td>
+</tr>
+<tr>
+<td>17</td>
+<td>林迪效应</td>
+<td>验收条款年年相似，可长期复用</td>
+</tr>
+<tr>
+<td>18</td>
+<td>奥卡姆剃刀</td>
+<td>13 个字段够用</td>
+</tr>
+<tr>
+<td>19</td>
+<td>预先验尸</td>
+<td>风险表先列“数据有误”</td>
+</tr>
+<tr>
+<td>20</td>
+<td>能力圈</td>
+<td>你的优势在工具与界面，不在采集</td>
+</tr>
+<tr>
+<td>额外</td>
+<td>信息不对称</td>
+<td>小服务商缺的是同类价格</td>
+</tr>
+<tr>
+<td>额外</td>
+<td>信任阶梯</td>
+<td>未核验 → 已核验 → 多源交叉</td>
+</tr>
+</tbody></table>
+<h2>09 五轮去 AI 味</h2>
+<p>详见 iterations/ROUND_LOG.md。</p>
+<ul>
+<li><strong>R1 首屏右边空出一大块白</strong>：桌面宽度下，左边导视牌比右边图片高，图片框下面留了约 140px 空白，看起来像模板没填满（screenshots/r0-top.png）。</li>
+<li><strong>R2 估算对比的话像机器翻译</strong>：预算对比写成“本次比其中 0 个高”，读起来别扭，还容易被理解成“排名第 0”。</li>
+<li><strong>R3 手机上大标题断在“多少 / 钱”</strong>：标题里手写的换行在 390px 宽度下把“多少钱”拆成两行（screenshots/r0-mobile.png），适老大字页面最怕这种断句。</li>
+<li><strong>R4 结果卡片太长，一屏只看到一条半</strong>：每条案例的验收要点用项目符号竖排，15 条结果拉成很长一列，筛选后还要滚很久才能看完（screenshots/r0-tool.png）。</li>
+<li><strong>R5 报告表格里出现“40–40 元/人次”</strong>：报告 05 节的案例表把上下限相同的单价拼成“40–40 元/人次”，一眼就是程序拼出来的。</li>
+</ul>
+<p><a id="verify"></a></p>
+<h2>10 验证（#verify）</h2>
+<p>更新于 2026-12-17 15:26 上海时间。本节只放验证结果，命令都可复制重跑。</p>
+<table>
+<thead>
+<tr>
+<th>项</th>
+<th>结果</th>
+<th>命令 / 证据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>引擎单测</td>
+<td>25 / 25 通过</td>
+<td>node tests/*.test.cjs → tests/unit_result.json</td>
+</tr>
+<tr>
+<td>交互测试（本地）</td>
+<td>31 / 31 通过</td>
+<td>node tests/ui.cjs <a href="http://localhost:PORT/">http://localhost:PORT/</a> → tests/ui_result.json</td>
+</tr>
+<tr>
+<td>交互测试（线上）</td>
+<td>部署后补</td>
+<td>node tests/ui.cjs <a href="https://wulinjun007.github.io/chat-12-eldercare-procurement-db/">https://wulinjun007.github.io/chat-12-eldercare-procurement-db/</a></td>
+</tr>
+<tr>
+<td>试跑 t1（sqlite-utils 4.4 + datasette 0.65.7）</td>
+<td>实测通过（中文全文检索有缺口）</td>
+<td>trials/t1_result.json</td>
+</tr>
+<tr>
+<td>试跑 t2（open-contracting/standard release-schema + jsonschema）</td>
+<td>实测通过</td>
+<td>trials/t2_result.json</td>
+</tr>
+<tr>
+<td>试跑 t3（itemsjs 2.4.4）</td>
+<td>实测通过（中文查询需自带分词）</td>
+<td>trials/t3_result.json</td>
+</tr>
+<tr>
+<td>部署</td>
+<td>部署后补</td>
+<td>GitHub 连接器 pushFiles（整批一次提交，未逐文件上传）</td>
+</tr>
+</tbody></table>
+<h3>curl HEAD</h3>
+<pre><code>（部署后补）
+</code></pre>
+<h3>说明</h3>
+<ul>
+<li>插图为二进制 JPEG，连接器只能推送文本，所以把压缩后的图以 data URI 包进 media/hero-ai.svg、media/sketch-ai.svg（仍是同一张 AI 生成图）；原图与截图保留在本地 /workspace/chat-sites/12-eldercare-procurement-db/，没有上传。</li>
+<li>GitHub 读取（仓库核验）走连接器，无法直接套 shell 的 flock，改为同一单元内串行、每次间隔 ≥1.1 秒；推送期间由后台进程持有 /tmp/sidebiz-github.lock 与 /tmp/sidebiz-push.lock，浏览器测试套 /tmp/sidebiz-browser.lock。</li>
+<li>trials/node_modules 未推送；重跑请先 npm i。</li>
+</ul>
+
+</section>
+</main>
+<footer class="wrap foot">
+  <p>非官方数据，仅供参考。代码 MIT。更新于 2026-12-17 15:26 上海时间。</p>
+</footer>
+<script src="data/records.js"></script>
+<script src="lib/procure.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
